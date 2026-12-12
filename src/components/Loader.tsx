@@ -3,11 +3,11 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { loaderQuote } from "../content";
 
 const COUNT_MS = 1100;
-const QUOTE_MS = 2200;
+const QUOTE_MS = 4000;
 /** Extra seconds the quote adds to the intro; the hero waits this long before animating in. */
 export const INTRO_EXTRA = QUOTE_MS / 1000;
 
-/** Opening screen: a counter runs to 100, a quote holds for ~2 s, then the curtain lifts. */
+/** Opening screen: a counter runs to 100, a quote holds for ~4 s, then the curtain lifts. */
 export function Loader() {
   const reduce = useReducedMotion();
   const [n, setN] = useState(0);

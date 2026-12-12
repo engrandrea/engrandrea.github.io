@@ -42,7 +42,7 @@ export const about = {
   ],
 };
 
-/** Shown on the opening screen for about 2 seconds. */
+/** Shown on the opening screen for about 4 seconds. */
 export const loaderQuote = {
   before: "I want to leave behind things that once existed only in the ",
   accent: "audacity",
