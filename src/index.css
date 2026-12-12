@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "@fontsource/dm-serif-display/400.css";
+@import "@fontsource/dm-serif-display/400-italic.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --color-forest: #102a25;
+  --color-forest-2: #18382f;
+  --color-ivory: #f2f0e9;
+  --color-sage: #a8c4ad;
+  --color-sage-deep: #4f7a62;
+  --color-charcoal: #252a27;
+  --color-muted: #858b84;
+  --color-line: #d9d6cb;
+
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-ivory text-charcoal font-sans;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-forest);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sage-deep);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em];
+  }
+  .display {
+    @apply font-serif leading-[0.98] tracking-[-0.01em];
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+  .btn-dark {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] transition-all duration-300 bg-forest text-ivory hover:bg-charcoal;
+  }
+  .btn-line {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] transition-all duration-300 border border-charcoal/25 text-charcoal hover:border-forest hover:bg-forest hover:text-ivory;
+  }
+  .btn-light {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] transition-all duration-300 bg-ivory text-forest hover:bg-sage;
+  }
+  .blueprint {
+    background-image:
+      linear-gradient(to right, rgb(37 42 39 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(37 42 39 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .blueprint-dark {
+    background-image:
+      linear-gradient(to right, rgb(242 240 233 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(242 240 233 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(37 42 39 / 0.07) 0 1px,
+      transparent 1px 9px
+    );
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .caret {
+    animation: none;
+  }
+}

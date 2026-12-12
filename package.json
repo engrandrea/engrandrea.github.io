@@ -1,0 +1,38 @@
+{
+  "name": "engrandrea-portfolio",
+  "version": "1.0.0",
+  "description": "Engineering portfolio of Engr. Andrea Kate B. Dinopol",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/engrandrea/engrandrea.github.io.git"
+  },
+  "bugs": {
+    "url": "https://github.com/engrandrea/engrandrea.github.io/issues"
+  },
+  "homepage": "https://github.com/engrandrea/engrandrea.github.io#readme",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/dm-serif-display": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.90.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6"
+  },
+  "private": true,
+  "type": "module"
+}
