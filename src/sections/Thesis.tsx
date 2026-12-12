@@ -82,15 +82,38 @@ export function FeaturedProject({ onExplore }: { onExplore: () => void }) {
             <div ref={ref} className="relative overflow-hidden border border-ivory/10 bg-forest-2/60">
               <div className="label flex items-center justify-between border-b border-ivory/10 px-5 py-3 text-[10px] text-ivory/50">
                 <span>Project 00 / Thesis</span>
-                <span>{thesis.featuredImage ? "Prototype" : "System overview"}</span>
+                <span>Model · Live test</span>
               </div>
-              <motion.div style={{ y: imgY }} className="px-4 py-10 sm:px-8 sm:py-16">
-                {thesis.featuredImage ? (
-                  <img src={thesis.featuredImage} alt="Energy-harvesting treadmill prototype" className="w-full object-cover" loading="lazy" />
-                ) : (
-                  <TreadmillSchematic className="h-auto w-full" />
-                )}
-              </motion.div>
+              <div className="flex items-center gap-4 px-4 py-8 sm:gap-6 sm:px-8 sm:py-12">
+                <motion.div style={{ y: imgY }} className="min-w-0 flex-1">
+                  {thesis.featuredImage ? (
+                    <img src={thesis.featuredImage} alt="Energy-harvesting treadmill prototype" className="w-full object-cover" loading="lazy" />
+                  ) : (
+                    <TreadmillSchematic className="h-auto w-full" />
+                  )}
+                </motion.div>
+                <figure className="w-[36%] max-w-[190px] shrink-0">
+                  <div className="relative overflow-hidden rounded-[8px] ring-1 ring-ivory/15" style={{ aspectRatio: "356 / 560" }}>
+                    <video
+                      className="h-full w-full object-cover"
+                      src={thesis.page2.video.src}
+                      poster={thesis.page2.video.poster}
+                      autoPlay={!reduce}
+                      controls={!!reduce}
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={thesis.page2.video.caption}
+                    />
+                    <span className="label absolute left-2 top-2 flex items-center gap-1.5 rounded-full bg-forest/80 px-2 py-0.5 text-[8.5px] text-ivory backdrop-blur">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sage" />
+                      Live test
+                    </span>
+                  </div>
+                  <figcaption className="label mt-2 text-[8.5px] text-ivory/50">Walking test</figcaption>
+                </figure>
+              </div>
               <div className="grid grid-cols-3 border-t border-ivory/10">
                 {[
                   ["36", "Piezo sensors"],
