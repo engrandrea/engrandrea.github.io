@@ -47,7 +47,6 @@ export const loaderQuote = {
   before: "I want to leave behind things that once existed only in the ",
   accent: "audacity",
   after: " of someone's imagination.",
-  by: "Andrea Kate Dinopol",
 };
 
 export const interests = [

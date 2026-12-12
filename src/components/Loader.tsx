@@ -57,7 +57,6 @@ export function Loader() {
                     <span className="italic text-sage">{loaderQuote.accent}</span>
                     {loaderQuote.after}”
                   </blockquote>
-                  <figcaption className="label mt-6 text-[10px] text-ivory/50">— {loaderQuote.by}</figcaption>
                 </motion.figure>
               )}
             </AnimatePresence>
