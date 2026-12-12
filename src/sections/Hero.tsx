@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { hero, profile } from "../content";
 import { IdCardFront } from "../components/IdCard";
 import { SpringDamper } from "../components/Drawings";
+import { INTRO_EXTRA } from "../components/Loader";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -39,6 +40,7 @@ function TypedWord({ words }: { words: string[] }) {
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const D = reduce ? 0 : INTRO_EXTRA;
   const ref = useRef<HTMLElement>(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -79,7 +81,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.3, ease }}
+            transition={{ duration: 0.8, delay: D + 1.3, ease }}
             className="label flex items-center gap-3 text-muted"
           >
             <span className="h-px w-8 bg-muted" />
@@ -93,7 +95,7 @@ export function Hero() {
                   className="block"
                   initial={reduce ? false : { y: "105%" }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 1.1, delay: 1.35 + i * 0.1, ease }}
+                  transition={{ duration: 1.1, delay: D + 1.35 + i * 0.1, ease }}
                 >
                   {line}
                   {i === hero.headline.length - 1 && (
@@ -107,7 +109,7 @@ export function Hero() {
             ))}
           </h1>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 1.75, ease }}>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: D + 1.75, ease }}>
             <p className="mt-8 max-w-[520px] text-[17px] leading-relaxed text-charcoal sm:text-lg">{hero.intro}</p>
             <p className="mt-4 max-w-[440px] text-[14px] leading-relaxed text-muted">{hero.support}</p>
 
@@ -127,7 +129,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 1.5, ease }}
+          transition={{ duration: 1.2, delay: D + 1.5, ease }}
           className="relative mx-auto h-[480px] w-full max-w-[460px] sm:h-[560px] lg:h-[600px]"
           style={{ perspective: 1400 }}
         >
@@ -175,7 +177,7 @@ export function Hero() {
         href="#about"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.3 }}
+        transition={{ delay: D + 2.3 }}
         className="label absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] text-muted"
       >
         Scroll

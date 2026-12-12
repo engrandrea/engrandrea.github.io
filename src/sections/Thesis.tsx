@@ -499,20 +499,11 @@ function PageResults({ onOpen }: { onOpen: Open }) {
         </div>
 
         <div>
-          <SubHead n="E">Team project & my contribution</SubHead>
+          <SubHead n="E">Team project</SubHead>
           <Reveal>
-            <p className="mt-6 text-[15.5px] leading-relaxed text-charcoal/80">
-              A 7-member team project at Pamantasan ng Lungsod ng Maynila. My part:
+            <p className="mt-6 max-w-[460px] font-serif text-[clamp(1.5rem,2.6vw,2rem)] leading-snug text-forest">
+              A 7-member team project at Pamantasan ng Lungsod ng Maynila, completed in 2025.
             </p>
-            <ul className="hatch mt-6 space-y-3 border border-dashed border-charcoal/25 p-6">
-              {thesis.myContribution.map((c, i) => (
-                <li key={i} className="flex gap-3 text-[15px] text-charcoal/70">
-                  <span className="text-sage-deep">—</span>
-                  {c}
-                </li>
-              ))}
-              <li className="label pt-2 text-[9.5px] text-muted">Placeholder · to be confirmed</li>
-            </ul>
           </Reveal>
         </div>
       </div>

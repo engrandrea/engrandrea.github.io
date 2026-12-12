@@ -36,10 +36,18 @@ export const hero = {
 export const about = {
   heading: ["Curious by nature.", "Engineer by training."],
   paragraphs: [
-    "I'm a Mechanical Engineering graduate with a strong interest in mechanical systems, HVAC engineering, and technical design.",
-    "My academic background has given me a foundation in engineering mechanics, thermodynamics, fluid mechanics, mechanical design, and engineering analysis.",
-    "I enjoy understanding how systems work, exploring how engineering concepts can be translated into practical designs, and continuously developing my technical capabilities.",
+    "Growing up in Dumaguete, Philippines, I was always curious about how things work. As a kid I built toys from scrap materials like coconut shells, and that's where my love for building and design began.",
+    "Today I'm a Mechanical Engineering graduate of Pamantasan ng Lungsod ng Maynila, with a strong interest in mechanical systems, HVAC engineering, and technical design — especially where they support energy efficiency and sustainability.",
+    "I enjoy understanding how systems work and turning engineering concepts into practical designs, and I keep developing my technical skills along the way.",
   ],
+};
+
+/** Shown on the opening screen for about 2 seconds. */
+export const loaderQuote = {
+  before: "I want to leave behind things that once existed only in the ",
+  accent: "audacity",
+  after: " of someone's imagination.",
+  by: "Andrea Kate Dinopol",
 };
 
 export const interests = [
@@ -137,11 +145,6 @@ export const thesis = {
   },
 
   // TODO: confirm your own responsibilities, then replace these lines.
-  myContribution: [
-    "[Your role — e.g. which part of the design, fabrication or testing you led]",
-    "[Your role — e.g. calculations, CAD drawings or documentation you prepared]",
-  ],
-
   info: [
     ["Project type", "Academic research / prototype"],
     ["Year", "2025"],
