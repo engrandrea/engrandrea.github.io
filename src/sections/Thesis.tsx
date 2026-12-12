@@ -310,6 +310,7 @@ function PageDesign({ onOpen }: { onOpen: Open }) {
 
 function PageResults({ onOpen }: { onOpen: Open }) {
   const p = thesis.page2;
+  const reduce = useReducedMotion();
   return (
     <div className="wrap py-20 lg:py-28">
       <div className="grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-20">
@@ -325,15 +326,15 @@ function PageResults({ onOpen }: { onOpen: Open }) {
       {/* photo mosaic */}
       <div className="mt-16">
         <SubHead n="A">Building the prototype</SubHead>
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-6">
+        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {p.photos.map((f, i) => (
-            <Reveal key={f.tag} delay={0.05 * i} className={i === 0 ? "col-span-2 md:col-span-4 md:row-span-2" : "md:col-span-2"}>
+            <Reveal key={f.tag} delay={0.05 * i} className={i === 0 ? "col-span-2 md:col-span-4" : ""}>
               <figure className="h-full">
                 <ImageSlot
                   src={f.src}
                   alt={f.caption}
                   hint="Add photo from thesis"
-                  className={`w-full bg-white ${i === 0 ? "aspect-[4/3] md:aspect-auto md:h-[calc(100%-2rem)]" : i >= 3 ? "aspect-[4/5]" : "aspect-[4/3]"}`}
+                  className={`w-full bg-white ${i === 0 ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[4/5]"}`}
                   onOpen={f.src ? () => onOpen({ src: f.src!, caption: `${f.tag} — ${f.caption}` }) : undefined}
                 />
                 <figcaption className="mt-2 flex gap-3 text-[12.5px] text-charcoal">
@@ -346,9 +347,56 @@ function PageResults({ onOpen }: { onOpen: Open }) {
         </div>
       </div>
 
+      {/* live test video */}
+      <Reveal>
+        <div className="mt-24 grid items-center gap-10 bg-forest p-6 text-ivory sm:p-10 md:grid-cols-[minmax(0,300px)_1fr] lg:gap-16">
+          <figure className="mx-auto w-full max-w-[300px]">
+            <div className="relative overflow-hidden rounded-[10px] ring-1 ring-ivory/15" style={{ aspectRatio: "356 / 560" }}>
+              <video
+                className="h-full w-full object-cover"
+                src={p.video.src}
+                poster={p.video.poster}
+                autoPlay={!reduce}
+                controls={!!reduce}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={p.video.caption}
+              />
+              <span className="label absolute left-3 top-3 flex items-center gap-2 rounded-full bg-forest/80 px-2.5 py-1 text-[9px] text-ivory backdrop-blur">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sage" />
+                Live test
+              </span>
+            </div>
+            <figcaption className="label mt-3 text-[9.5px] text-ivory/55">{p.video.caption}</figcaption>
+          </figure>
+          <div>
+            <SubHead n="B">
+              <span className="text-ivory">Testing the prototype</span>
+            </SubHead>
+            <p className="mt-6 max-w-[520px] font-serif text-[clamp(1.6rem,3vw,2.4rem)] leading-tight">
+              Every step presses the deck onto the springs — and the springs press the piezo sensors.
+            </p>
+            <dl className="mt-10 grid max-w-[520px] grid-cols-3 gap-px bg-ivory/15">
+              {[
+                ["3", "Walking speeds"],
+                ["3", "Loads · 55–65 kg"],
+                ["30 s", "Per trial"],
+              ].map(([v, k]) => (
+                <div key={k} className="bg-forest py-3 pr-3">
+                  <dt className="display text-3xl sm:text-4xl">{v}</dt>
+                  <dd className="label mt-2 text-[9.5px] text-sage">{k}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </Reveal>
+
       {/* results */}
       <div className="mt-24">
-        <SubHead n="B">Experimental results</SubHead>
+        <SubHead n="C">Experimental results</SubHead>
         <p className="label mt-3 text-[10px] text-muted">{p.testSetup}</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
           <Reveal>
@@ -408,7 +456,7 @@ function PageResults({ onOpen }: { onOpen: Open }) {
       {/* findings + contribution */}
       <div className="mt-24 grid gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
-          <SubHead n="C">Key findings</SubHead>
+          <SubHead n="D">Key findings</SubHead>
           <ol className="mt-6 border-t border-charcoal/15">
             {p.findings.map((f, i) => (
               <Reveal key={i} delay={0.05 * i}>
@@ -428,7 +476,7 @@ function PageResults({ onOpen }: { onOpen: Open }) {
         </div>
 
         <div>
-          <SubHead n="D">Team project & my contribution</SubHead>
+          <SubHead n="E">Team project & my contribution</SubHead>
           <Reveal>
             <p className="mt-6 text-[15.5px] leading-relaxed text-charcoal/80">
               A 7-member team project at Pamantasan ng Lungsod ng Maynila. My part:

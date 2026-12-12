@@ -68,7 +68,7 @@ export function TreadmillSchematic({ className = "", light = true }: { className
   const mute = light ? "rgba(242,240,233,0.55)" : "#858B84";
   const springs = [120, 260, 400, 540];
   return (
-    <svg viewBox="0 0 700 380" className={className} fill="none" role="img" aria-label="Schematic: treadmill deck supported on spring-damper units, with piezoelectric sensors beneath the deck wired to an Arduino for voltage monitoring">
+    <svg viewBox="0 0 700 380" className={className} fill="none" role="img" aria-label="Schematic: treadmill deck supported on spring-damper units, with piezoelectric sensors beneath the deck wired to a voltage monitoring circuit">
       {/* footfall */}
       <motion.g
         animate={reduce ? undefined : { y: [0, 14, 0] }}
@@ -120,12 +120,12 @@ export function TreadmillSchematic({ className = "", light = true }: { className
       ))}
       <text x="60" y="276" fontFamily="IBM Plex Mono" fontSize="10" fill={mute} letterSpacing="1">4 SPRINGS · 9 PIEZO DISCS EACH</text>
 
-      {/* wiring: piezo → rectifier → capacitor → arduino */}
+      {/* wiring: piezo → rectifier → capacitor → monitor */}
       <path d="M590 238 V286 H305 V300" stroke={accent} strokeWidth="1.2" strokeDasharray="4 4" />
       {[
         [250, "RECTIFIER"],
         [370, "CAPACITOR"],
-        [490, "ARDUINO + LCD"],
+        [490, "MONITOR + LCD"],
       ].map(([x, t], i) => (
         <g key={t as string}>
           <rect x={x as number} y="300" width="110" height="36" stroke={stroke} strokeWidth="1.1" />

@@ -73,7 +73,7 @@ export const thesis = {
     "Mechanical Design",
     "Vibration Control",
     "Piezoelectric Energy Harvesting",
-    "Arduino Voltage Monitoring",
+    "Prototype Testing",
   ],
   // Main featured picture (prototype photo or CAD assembly from the thesis).
   featuredImage: "images/thesis/render-1.jpg" as string | null,
@@ -88,7 +88,7 @@ export const thesis = {
       ["4 spring-damper units", "One per corner · 94 mm OD, 133 mm free length"],
       ["36 piezoelectric sensors", "9 under each unit, wired in parallel"],
       ["Bridge rectifier + capacitor", "Turns the AC output into steady DC"],
-      ["Arduino UNO R3 + LCD", "Reads voltage and counts footsteps"],
+      ["Monitoring circuit + LCD", "Shows output voltage and step count"],
     ] as [string, string][],
     // SolidWorks static FEA of one spring
     fea: {
@@ -115,19 +115,23 @@ export const thesis = {
   page2: {
     heading: "From engineering concept to experimental prototype.",
     photos: [
-      { src: "images/thesis/prototype.jpg", tag: "PHOTO 01", caption: "Completed prototype with monitoring circuit" },
-      { src: "images/thesis/arduino-lcd.jpg", tag: "PHOTO 02", caption: "Arduino + LCD: step count and voltage" },
-      { src: "images/thesis/sensor-wiring.jpg", tag: "PHOTO 03", caption: "Wiring the piezo sensors" },
+      { src: "images/thesis/prototype.jpg", tag: "PHOTO 01", caption: "Completed prototype" },
+      { src: "images/thesis/piezo-pads.jpg", tag: "PHOTO 02", caption: "4 sensor pads · 9 piezo discs each" },
+      { src: "images/thesis/multimeter-test.jpg", tag: "PHOTO 03", caption: "Checking output with a multimeter" },
       { src: "images/thesis/fabrication-cutting.jpg", tag: "PHOTO 04", caption: "Cutting the frame parts" },
       { src: "images/thesis/base-assembly.jpg", tag: "PHOTO 05", caption: "Assembling the base" },
-      { src: "images/thesis/multimeter-test.jpg", tag: "PHOTO 06", caption: "Checking output with a multimeter" },
     ] as Figure[],
+    video: {
+      src: "video/walking-test.mp4",
+      poster: "images/thesis/walking-test-poster.jpg",
+      caption: "Walking test on the finished prototype",
+    },
     testSetup: "3 walking speeds × 3 loads (55, 60, 65 kg) · 30-second trials",
     findings: [
       "More speed and more load gave more voltage.",
       "Dampers kept vibration in check at moderate and fast speeds.",
       "Stiff springs limited deck movement at slow speeds.",
-      "Arduino UNO R3 reliably monitored the output.",
+      "Fast walking gave the most steps: 80–89 per 30 s.",
     ],
     futureWork:
       "Softer springs, measuring current to report energy, and building the battery-charging circuit.",
@@ -229,7 +233,7 @@ export const skills = [
   },
   {
     group: "Design & Software",
-    items: ["Autodesk AutoCAD", "Autodesk Fusion 360", "Microsoft Excel", "Arduino IDE"],
+    items: ["Autodesk AutoCAD", "Autodesk Fusion 360", "Microsoft Excel"],
   },
   {
     group: "Technical Development",
