@@ -18,9 +18,8 @@ export const profile = {
   portfolioId: "AKD-001",
   // Your photo, e.g. "images/portrait/andrea.jpg". null = placeholder.
   portrait: "images/portrait/andrea.jpg" as string | null,
-  email: "your.email@example.com", // TODO: replace with your email
-  linkedin: "https://www.linkedin.com/in/your-profile", // TODO: replace
-  relocation: "Open to UAE relocation",
+  email: "dinopolandrea15@gmail.com",
+  linkedin: "https://www.linkedin.com/in/andreakatedinopol",
 };
 
 export const hero = {

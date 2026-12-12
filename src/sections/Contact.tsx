@@ -1,4 +1,4 @@
-import { ArrowUpRight, Link2, Mail, MapPin, Plane } from "lucide-react";
+import { ArrowUpRight, Link2, Mail, MapPin } from "lucide-react";
 import { contact, profile } from "../content";
 import { LineReveal, Reveal } from "../components/Reveal";
 
@@ -33,7 +33,6 @@ export function Contact() {
                 { icon: Mail, k: "Email", v: profile.email, href: `mailto:${profile.email}` },
                 { icon: Link2, k: "LinkedIn", v: profile.linkedin.replace(/^https?:\/\/(www\.)?/, ""), href: profile.linkedin },
                 { icon: MapPin, k: "Location", v: profile.location },
-                { icon: Plane, k: "Availability", v: profile.relocation },
               ].map(({ icon: Icon, k, v, href }) => (
                 <li key={k} className="border-b border-ivory/15">
                   {href ? (
