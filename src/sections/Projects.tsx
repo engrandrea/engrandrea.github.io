@@ -23,7 +23,7 @@ export function Projects() {
           <div>
             <Reveal>
               <div className="label flex items-center gap-3 text-muted">
-                <span className="text-forest">05</span>
+                <span className="text-forest">06</span>
                 <span className="h-px w-8 bg-muted" />
                 Additional engineering projects
               </div>

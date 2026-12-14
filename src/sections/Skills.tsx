@@ -9,7 +9,7 @@ export function Skills() {
           <div>
             <Reveal>
               <div className="label flex items-center gap-3 text-muted">
-                <span className="text-forest">06</span>
+                <span className="text-forest">07</span>
                 <span className="h-px w-8 bg-muted" />
                 Technical skills
               </div>

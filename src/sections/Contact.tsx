@@ -8,7 +8,7 @@ export function Contact() {
       <div className="wrap pb-14 pt-28 lg:pt-40">
         <Reveal>
           <div className="label flex items-center gap-3 text-sage">
-            <span>07</span>
+            <span>08</span>
             <span className="h-px w-8 bg-sage" />
             Contact
           </div>

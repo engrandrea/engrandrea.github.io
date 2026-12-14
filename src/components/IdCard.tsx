@@ -2,7 +2,7 @@ import { User } from "lucide-react";
 import { profile } from "../content";
 
 /** Front face of the engineering ID card. */
-export function IdCardFront({ compact = false }: { compact?: boolean }) {
+export function IdCardFront({ compact = false, photo = profile.portrait, photoPos = "50% 38%" }: { compact?: boolean; photo?: string | null; photoPos?: string }) {
   return (
     <div className="flex h-full w-full flex-col bg-white p-5 text-charcoal sm:p-6">
       <div className="flex items-start justify-between">
@@ -15,8 +15,8 @@ export function IdCardFront({ compact = false }: { compact?: boolean }) {
       </div>
 
       <div className={`relative mx-auto mt-4 w-full shrink-0 overflow-hidden bg-ivory ${compact ? "aspect-[4/3.4]" : "aspect-[4/4]"}`}>
-        {profile.portrait ? (
-          <img src={profile.portrait} alt={profile.fullName} className="h-full w-full object-cover object-[50%_38%]" draggable={false} />
+        {photo ? (
+          <img src={photo} alt={profile.fullName} className="h-full w-full object-cover" style={{ objectPosition: photoPos }} draggable={false} />
         ) : (
           <div className="hatch flex h-full w-full flex-col items-center justify-center gap-2 text-muted">
             <User size={compact ? 34 : 44} strokeWidth={1} aria-hidden />

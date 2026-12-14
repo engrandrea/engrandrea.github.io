@@ -28,7 +28,6 @@ export function About() {
               {[
                 ["Degree", profile.degree],
                 ["University", profile.university],
-                ["Focus", "Mechanical · HVAC · MEP"],
                 ["Based in", profile.location],
               ].map(([k, v]) => (
                 <div key={k}>

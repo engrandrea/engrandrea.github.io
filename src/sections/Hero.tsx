@@ -153,7 +153,7 @@ export function Hero() {
               className="h-[385px] w-[230px] overflow-hidden rounded-[14px] ring-1 ring-charcoal/10 sm:h-[425px] sm:w-[262px]"
               style={{ boxShadow: "0 60px 80px -40px rgba(16,42,37,0.5), 0 20px 30px -20px rgba(16,42,37,0.3)" }}
             >
-              <IdCardFront compact />
+              <IdCardFront compact photo={profile.heroPortrait} photoPos="50% 22%" />
             </motion.div>
           </motion.div>
 

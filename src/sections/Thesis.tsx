@@ -81,7 +81,7 @@ export function FeaturedProject({ onExplore }: { onExplore: () => void }) {
           <Reveal delay={0.15}>
             <div ref={ref} className="relative overflow-hidden border border-ivory/10 bg-forest-2/60">
               <div className="label flex items-center justify-between border-b border-ivory/10 px-5 py-3 text-[10px] text-ivory/50">
-                <span>Project 00 / Thesis</span>
+                <span>Project 01 / Thesis</span>
                 <span>Model · Live test</span>
               </div>
               <div className="flex items-center gap-4 px-4 py-8 sm:gap-6 sm:px-8 sm:py-12">
