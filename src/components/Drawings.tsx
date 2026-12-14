@@ -51,7 +51,7 @@ export function SpringDamper({ className = "" }: { className?: string }) {
         F(t)
       </text>
       <text x="25" y="300" fontFamily="IBM Plex Mono" fontSize="8.5" fill="#858B84" letterSpacing="1.5">
-        SPRING–DAMPER / DETAIL A
+        SPRING-DAMPER / DETAIL A
       </text>
     </svg>
   );
@@ -135,93 +135,7 @@ export function TreadmillSchematic({ className = "", light = true }: { className
           {i < 2 && <path d={`M${(x as number) + 110} 318 h10`} stroke={accent} strokeWidth="1.2" />}
         </g>
       ))}
-      <text x="60" y="360" fontFamily="IBM Plex Mono" fontSize="9" fill={mute} letterSpacing="1">SCHEMATIC ILLUSTRATION — NOT TO SCALE</text>
-    </svg>
-  );
-}
-
-/* ---------------- Upcoming project drawings ---------------- */
-
-export function ProjectDrawing({ kind, className = "" }: { kind: "pump" | "exchanger" | "fan" | "duct"; className?: string }) {
-  const s = { stroke: "currentColor", strokeWidth: 1.3, fill: "none" } as const;
-  if (kind === "pump") {
-    // volute casing + impeller
-    return (
-      <svg viewBox="0 0 300 220" className={className} aria-hidden>
-        <path {...s} d="M150 40 C 215 40 250 80 250 120 C 250 170 205 195 150 195 C 100 195 62 162 62 120 C 62 82 95 58 135 55 L 135 18 L 175 18 L 175 42" />
-        <circle {...s} cx="150" cy="122" r="48" />
-        <circle {...s} cx="150" cy="122" r="10" />
-        {[...Array(7)].map((_, i) => {
-          const a = (i / 7) * Math.PI * 2;
-          const x1 = 150 + Math.cos(a) * 12;
-          const y1 = 122 + Math.sin(a) * 12;
-          const x2 = 150 + Math.cos(a + 0.7) * 44;
-          const y2 = 122 + Math.sin(a + 0.7) * 44;
-          return <path key={i} {...s} d={`M${x1} ${y1} Q ${150 + Math.cos(a + 0.2) * 34} ${122 + Math.sin(a + 0.2) * 34} ${x2} ${y2}`} />;
-        })}
-        <line {...s} strokeDasharray="6 4" x1="150" y1="60" x2="150" y2="210" strokeWidth={0.7} />
-        <line {...s} strokeDasharray="6 4" x1="80" y1="122" x2="270" y2="122" strokeWidth={0.7} />
-      </svg>
-    );
-  }
-  if (kind === "exchanger") {
-    return (
-      <svg viewBox="0 0 300 220" className={className} aria-hidden>
-        <rect {...s} x="45" y="70" width="210" height="80" rx="40" />
-        <line {...s} x1="70" y1="66" x2="70" y2="154" />
-        <line {...s} x1="230" y1="66" x2="230" y2="154" />
-        {[0, 1, 2, 3, 4].map((i) => (
-          <line key={i} {...s} strokeWidth={0.9} x1="70" y1={86 + i * 12} x2="230" y2={86 + i * 12} />
-        ))}
-        {[105, 150, 195].map((x, i) => (
-          <line key={x} {...s} x1={x} y1={i % 2 ? 110 : 70} x2={x} y2={i % 2 ? 150 : 110} strokeWidth={2} />
-        ))}
-        <path {...s} d="M95 70 V40 M205 150 V180" />
-        <path {...s} d="M89 48 L95 38 L101 48" />
-        <path {...s} d="M199 172 L205 182 L211 172" />
-        <path {...s} d="M45 110 H15 M285 110 H255" />
-        <text x="20" y="102" fontFamily="IBM Plex Mono" fontSize="8" fill="currentColor">TUBE</text>
-        <text x="100" y="34" fontFamily="IBM Plex Mono" fontSize="8" fill="currentColor">SHELL</text>
-      </svg>
-    );
-  }
-  if (kind === "fan") {
-    return (
-      <svg viewBox="0 0 300 220" className={className} aria-hidden>
-        <path {...s} d="M150 30 C 210 30 245 70 245 115 C 245 165 200 195 150 195 C 100 195 60 160 60 112 C 60 70 92 42 130 36 L 245 36 L 245 70" />
-        <circle {...s} cx="150" cy="114" r="55" />
-        <circle {...s} cx="150" cy="114" r="30" />
-        {[...Array(24)].map((_, i) => {
-          const a = (i / 24) * Math.PI * 2;
-          return (
-            <line
-              key={i}
-              {...s}
-              strokeWidth={0.9}
-              x1={150 + Math.cos(a) * 30}
-              y1={114 + Math.sin(a) * 30}
-              x2={150 + Math.cos(a - 0.25) * 55}
-              y2={114 + Math.sin(a - 0.25) * 55}
-            />
-          );
-        })}
-        <path {...s} d="M255 53 H290 M282 47 L290 53 L282 59" />
-      </svg>
-    );
-  }
-  // duct
-  return (
-    <svg viewBox="0 0 300 220" className={className} aria-hidden>
-      <path {...s} d="M20 60 H150 Q 180 60 180 90 V190" />
-      <path {...s} d="M20 90 H140 Q 150 90 150 100 V190" />
-      <path {...s} d="M180 110 L 210 100 H 280" />
-      <path {...s} d="M180 140 L 210 125 H 280" />
-      <path {...s} d="M150 150 H110 V200 M110 175 H60 V200" strokeWidth={0.9} />
-      {[60, 100, 230, 270].map((x) => (
-        <line key={x} {...s} x1={x > 200 ? x : x} y1={x > 200 ? 98 : 56} x2={x} y2={x > 200 ? 128 : 94} strokeWidth={0.6} />
-      ))}
-      <path {...s} strokeDasharray="4 4" strokeWidth={0.8} d="M30 75 H130 Q165 75 165 110 V180" />
-      <path {...s} strokeWidth={0.8} d="M158 170 L165 182 L172 170" />
+      <text x="60" y="360" fontFamily="IBM Plex Mono" fontSize="9" fill={mute} letterSpacing="1">SCHEMATIC ILLUSTRATION · NOT TO SCALE</text>
     </svg>
   );
 }

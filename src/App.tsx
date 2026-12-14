@@ -6,7 +6,6 @@ import { Hero } from "./sections/Hero";
 import { About } from "./sections/About";
 import { FeaturedProject, ThesisDetails } from "./sections/Thesis";
 import { PistonProject } from "./sections/Piston";
-import { Projects } from "./sections/Projects";
 import { Skills } from "./sections/Skills";
 import { Contact } from "./sections/Contact";
 
@@ -36,12 +35,11 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        {/* "Work" in the menu covers the thesis, project 02 + upcoming projects */}
+        {/* "Work" in the menu covers the thesis and project 02 */}
         <div id="work">
           <FeaturedProject onExplore={explore} />
           <ThesisDetails onOpen={setLightbox} page={page} setPage={changePage} />
           <PistonProject onOpen={setLightbox} />
-          <Projects />
         </div>
         <Skills />
         <Contact />

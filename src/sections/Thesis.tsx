@@ -160,7 +160,7 @@ export function ThesisDetails({ onOpen, page, setPage }: { onOpen: Open; page: n
             >
               {page === i && <motion.span layoutId="thesis-tab" className="absolute inset-0 rounded-full bg-forest" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
               <span className="relative">
-                Page 0{i + 1} — {p}
+                Page 0{i + 1} · {p}
               </span>
             </button>
           ))}
@@ -234,7 +234,7 @@ function FigureGrid({ figs, onOpen, cols = "sm:grid-cols-2" }: { figs: Figure[];
               alt={f.caption}
               hint="Add image from thesis"
               className="aspect-[4/3] w-full bg-white"
-              onOpen={f.src ? () => onOpen({ src: f.src!, caption: `${f.tag} — ${f.caption}` }) : undefined}
+              onOpen={f.src ? () => onOpen({ src: f.src!, caption: `${f.tag} · ${f.caption}` }) : undefined}
             />
             <figcaption className="mt-3 flex gap-3 text-[13px] text-charcoal">
               <span className="label text-[10px] text-muted">{f.tag}</span>
@@ -292,7 +292,7 @@ function PageDesign({ onOpen }: { onOpen: Open }) {
       <Reveal>
         <div className="mt-20 bg-forest p-6 text-ivory sm:p-10">
           <SubHead n="D">
-            <span className="text-ivory">Simulation — finite element analysis</span>
+            <span className="text-ivory">Simulation: finite element analysis</span>
           </SubHead>
           <p className="label mt-3 text-[10px] leading-relaxed text-ivory/55">{p.fea.setup}</p>
           <div className="mt-8 grid gap-px bg-ivory/15 sm:grid-cols-3">
@@ -312,7 +312,7 @@ function PageDesign({ onOpen }: { onOpen: Open }) {
                   alt={f.caption}
                   dark
                   className="aspect-[16/10] w-full"
-                  onOpen={f.src ? () => onOpen({ src: f.src!, caption: `${f.tag} — ${f.caption}` }) : undefined}
+                  onOpen={f.src ? () => onOpen({ src: f.src!, caption: `${f.tag} · ${f.caption}` }) : undefined}
                 />
                 <figcaption className="label mt-2 text-[9.5px] text-ivory/55">{f.caption}</figcaption>
               </figure>
@@ -358,7 +358,7 @@ function PageResults({ onOpen }: { onOpen: Open }) {
                   alt={f.caption}
                   hint="Add photo from thesis"
                   className={`w-full bg-white ${i === 0 ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[4/5]"}`}
-                  onOpen={f.src ? () => onOpen({ src: f.src!, caption: `${f.tag} — ${f.caption}` }) : undefined}
+                  onOpen={f.src ? () => onOpen({ src: f.src!, caption: `${f.tag} · ${f.caption}` }) : undefined}
                 />
                 <figcaption className="mt-2 flex gap-3 text-[12.5px] text-charcoal">
                   <span className="label text-[9.5px] text-muted">{f.tag}</span>
@@ -399,12 +399,12 @@ function PageResults({ onOpen }: { onOpen: Open }) {
               <span className="text-ivory">Testing the prototype</span>
             </SubHead>
             <p className="mt-6 max-w-[520px] font-serif text-[clamp(1.6rem,3vw,2.4rem)] leading-tight">
-              Every step presses the deck onto the springs — and the springs press the piezo sensors.
+              Every step presses the deck onto the springs, and the springs press the piezo sensors.
             </p>
             <dl className="mt-10 grid max-w-[520px] grid-cols-3 gap-px bg-ivory/15">
               {[
                 ["3", "Walking speeds"],
-                ["3", "Loads · 55–65 kg"],
+                ["3", "Loads · 55-65 kg"],
                 ["30 s", "Per trial"],
               ].map(([v, k]) => (
                 <div key={k} className="bg-forest py-3 pr-3">

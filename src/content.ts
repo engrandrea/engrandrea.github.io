@@ -75,7 +75,7 @@ export const thesis = {
     "Collaborative team project",
   ],
   overview: [
-    "A treadmill deck on a spring-damper mechanism with piezoelectric sensors underneath — built to turn the energy of each footstep into electrical output while keeping the platform stable and vibration under control.",
+    "A treadmill deck on a spring-damper mechanism with piezoelectric sensors underneath, built to turn the energy of each footstep into electrical output while keeping the platform stable and vibration under control.",
   ],
   categories: [
     "Mechanical Design",
@@ -91,7 +91,7 @@ export const thesis = {
     challenge:
       "Treadmill decks take repeated footfall impacts. The goal: capture some of that energy without losing platform stability or vibration control.",
     approach:
-      "Design the suspension to do two jobs at once — support the walker comfortably and pass each step's force into piezoelectric sensors.",
+      "Design the suspension to do two jobs at once: support the walker comfortably and pass each step's force into piezoelectric sensors.",
     configuration: [
       ["4 spring-damper units", "One per corner · 94 mm OD, 133 mm free length"],
       ["36 piezoelectric sensors", "9 under each unit, wired in parallel"],
@@ -106,7 +106,7 @@ export const thesis = {
         ["≈ 1.8", "Factor of safety (yield 620.4 MPa)"],
         ["7.7 mm", "Max. displacement"],
       ] as [string, string][],
-      takeaway: "The spring is safe but very stiff — the same result the walking tests showed.",
+      takeaway: "The spring is safe but very stiff, which matches what the walking tests showed.",
       images: [
         { src: "images/thesis/fea-stress.jpg", tag: "FEA", caption: "Von Mises stress plot" },
         { src: "images/thesis/fea-displacement.jpg", tag: "FEA", caption: "Displacement plot" },
@@ -115,7 +115,7 @@ export const thesis = {
     figures: [
       { src: "images/thesis/render-2.jpg", tag: "FIG. 01", caption: "3D model of the spring-damper platform" },
       { src: "images/thesis/assembly-drawing.jpg", tag: "FIG. 02", caption: "Orthographic assembly drawing" },
-      { src: "images/thesis/spring-design.jpg", tag: "FIG. 03", caption: "Spring design — 4 coils, 2 active" },
+      { src: "images/thesis/spring-design.jpg", tag: "FIG. 03", caption: "Spring design: 4 coils, 2 active" },
       { src: "images/thesis/piezo-layout.jpg", tag: "FIG. 04", caption: "9 piezo sensors under each unit" },
     ] as Figure[],
   },
@@ -139,7 +139,7 @@ export const thesis = {
       "More speed and more load gave more voltage.",
       "Dampers kept vibration in check at moderate and fast speeds.",
       "Stiff springs limited deck movement at slow speeds.",
-      "Fast walking gave the most steps: 80–89 per 30 s.",
+      "Fast walking gave the most steps: 80-89 per 30 s.",
     ],
     futureWork:
       "Softer springs, measuring current to report energy, and building the battery-charging circuit.",
@@ -162,62 +162,6 @@ export const results = {
     { speed: "Fast", values: [0.57, 0.75, 0.9] },
   ],
 };
-
-/* -------------------------- OTHER PROJECTS ------------------------- */
-
-export type SideProject = {
-  id: string;
-  number: string;
-  title: string;
-  kind: "pump" | "exchanger" | "fan" | "duct";
-  blurb: string;
-  focus: string[];
-  // Add Fusion 360 screenshots here later, e.g. ["images/projects/pump-1.png"]
-  images: string[];
-};
-
-export const projects: SideProject[] = [
-  {
-    id: "pump",
-    number: "03",
-    title: "Centrifugal Pump Assembly",
-    kind: "pump",
-    blurb:
-      "A full Fusion 360 model of a centrifugal pump — from impeller geometry to an exploded assembly — paired with basic flow and pump calculations.",
-    focus: ["Impeller", "Pump casing", "Shaft and bearings", "Exploded assembly", "Basic flow and pump calculations"],
-    images: [],
-  },
-  {
-    id: "exchanger",
-    number: "04",
-    title: "Shell-and-Tube Heat Exchanger",
-    kind: "exchanger",
-    blurb:
-      "Modelling a shell-and-tube heat exchanger component by component, and documenting the heat-transfer principles and flow arrangement behind it.",
-    focus: ["Shell and tubes", "Tube sheets", "Baffles", "Heat-transfer principles", "Flow arrangement"],
-    images: [],
-  },
-  {
-    id: "fan",
-    number: "05",
-    title: "HVAC Centrifugal Fan",
-    kind: "fan",
-    blurb:
-      "Designing a centrifugal fan for HVAC use — impeller, scroll housing and airflow path — with basic fan performance calculations.",
-    focus: ["Impeller design", "Fan housing", "Airflow", "Basic fan performance calculations"],
-    images: [],
-  },
-  {
-    id: "duct",
-    number: "06",
-    title: "HVAC Ductwork Design",
-    kind: "duct",
-    blurb:
-      "Laying out a duct system with elbows and transitions, and working through airflow and duct sizing calculations.",
-    focus: ["Duct layout", "Elbows and transitions", "Airflow calculations", "Duct sizing"],
-    images: [],
-  },
-];
 
 /* ----------------------- PROJECT 02 — PISTON ENGINE ----------------------- */
 
